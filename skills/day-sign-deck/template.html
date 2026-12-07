@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Колода · знак дня</title>
+<meta name="deck-mode" content="personal">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..600&display=swap">
+<style>
+:root{--paper:#F0EEE9;--ink:#1B1C1E;--accent:#B6E51C;--alert:#B83F28;
+--muted:color-mix(in srgb,var(--ink) 62%,var(--paper));--text:color-mix(in srgb,var(--ink) 86%,var(--paper));
+--line:color-mix(in srgb,var(--ink) 14%,var(--paper));--line-soft:color-mix(in srgb,var(--ink) 9%,var(--paper));
+--accent-text:color-mix(in srgb,var(--accent) 42%,var(--ink));--wash:color-mix(in srgb,var(--accent) 7%,var(--paper));--frame:color-mix(in srgb,var(--ink) 20%,var(--paper));
+--display:"Unbounded",system-ui,sans-serif;--mono:"Roboto Flex",system-ui,-apple-system,sans-serif;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:var(--frame);font-family:var(--mono)}
+section{margin:0 auto 24px}
+@page{size:1920px 1080px;margin:0}
+@media print{body{background:none!important;zoom:1!important}section{margin:0!important;break-after:page}}
+section{width:1920px;height:1080px;position:relative;overflow:hidden;padding:150px 144px 84px;background:var(--paper);color:var(--text);font-family:var(--mono);display:flex;flex-direction:column}
+section.center{justify-content:center;align-items:center;text-align:center}
+.wordmark,.pageno{position:absolute;top:64px;margin:0;font-family:var(--display);font-weight:300;font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.wordmark{left:144px}.pageno{right:144px}
+.eyebrow{font-family:var(--display);font-weight:300;font-size:16px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 30px}
+.eyebrow b{font-weight:300;color:var(--accent-text)}
+h1,h2,h3{color:var(--ink);margin:0}
+h1,h2{font-family:var(--display);font-weight:200;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:72px;max-width:1400px;margin-bottom:36px}
+h2{font-size:54px;max-width:1560px;margin-bottom:44px}
+h3{font-family:var(--mono);font-size:32px;line-height:1.25;font-weight:400}
+h1 em,h2 em,.statement em{font-style:normal;color:var(--accent-text)}
+.lead{font-size:26px;line-height:1.55;margin:0;color:var(--muted)}
+.body{font-size:27px;line-height:1.5;margin:0;max-width:1240px}
+.label{font-size:19px;line-height:1.4;font-weight:400;letter-spacing:.02em;color:var(--muted);margin:0}
+.label.g{font-family:var(--display);font-weight:300;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent-text)}
+.fine{font-size:19px;line-height:1.5;color:var(--muted);margin:0;max-width:1400px;border-top:1px solid var(--line);padding-top:18px}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:44px}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line)}
+.stat{padding:32px 40px 8px 0;display:flex;flex-direction:column;gap:22px}
+.stat+.stat{padding-left:40px;border-left:1px solid var(--line)}
+.stat .idx{font-family:var(--display);font-weight:300;font-size:14px;letter-spacing:.26em;color:var(--muted)}
+.stat .num{font-family:var(--mono);font-size:120px;line-height:.95;font-weight:300;font-stretch:85%;letter-spacing:-.03em;color:var(--ink);margin:0;white-space:nowrap}
+.stat .label{font-size:22px;line-height:1.4}
+.num.hero{font-family:var(--mono);font-size:280px;line-height:.9;font-weight:300;font-stretch:85%;letter-spacing:-.04em;color:var(--accent-text);margin:0 0 24px;white-space:nowrap}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:150px 6fr 9fr;gap:32px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line-soft)}
+.row:last-child{border-bottom:1px solid var(--line-soft)}
+.row .n{font-family:var(--display);font-weight:300;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent-text);white-space:nowrap}
+.row p:not(.label){font-size:25px;line-height:1.45;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.split>*:first-child{padding-right:96px}
+.split>*:last-child{padding-left:96px;border-left:1px solid var(--line)}
+.fact{padding:22px 0;border-bottom:1px solid var(--line)}
+.fact:first-child{padding-top:0}.fact:last-child{border-bottom:0;padding-bottom:0}
+.fact .value{font-size:38px;line-height:1.2;font-weight:300;color:var(--ink);margin:8px 0 0}
+.grid2,.grid3,.grid4{display:grid;border-top:1px solid var(--line)}
+.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.col{padding:34px 40px 8px 0}
+.col+.col{padding-left:40px;border-left:1px solid var(--line)}
+.col h3{margin:18px 0 14px}
+.col p:not(.label){font-size:24px;line-height:1.5;margin:0}
+.statement{font-family:var(--display);font-size:76px;line-height:1.3;font-weight:200;color:var(--ink);margin:0;text-align:center;max-width:1500px}
+.statement+.label{text-align:center;margin-top:40px;font-family:var(--display);font-weight:300;font-size:15px;letter-spacing:.3em;text-transform:uppercase}
+table{border-collapse:collapse;width:100%}
+th{font-family:var(--display);font-size:13px;font-weight:300;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 24px 14px 0;border-bottom:1px solid var(--line)}
+td{font-size:25px;line-height:1.4;padding:20px 24px 20px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline}
+td.name{font-size:27px;font-weight:400;color:var(--ink);white-space:nowrap}
+td.tag{font-family:var(--display);font-size:13px;font-weight:300;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-text);white-space:nowrap}
+.plist{list-style:none;padding:0;margin:20px 0 0}
+.plist li{display:grid;grid-template-columns:56px 1fr;align-items:baseline;padding:15px 0;border-top:1px solid var(--line-soft)}
+.plist li span{font-family:var(--display);font-weight:300;font-size:14px;letter-spacing:.2em;color:var(--accent-text)}
+.plist li p{font-size:24px;line-height:1.45;margin:0}
+.plist li b{font-weight:500;color:var(--ink)}
+.compact .fact{padding:18px 0}.compact .fact .value{font-size:36px}
+table.ex td{font-size:22px;padding:15px 24px 15px 0}
+table.ex td.name{font-size:23px;white-space:normal;width:22%}
+table.ex td:last-child{width:20%;color:var(--accent-text)}
+table.tw td{font-size:23px;padding:17px 28px 17px 0}
+table.tw td.tag{width:18%;font-size:14px;line-height:1.6}
+table.tw td:nth-child(3){color:var(--ink);font-weight:500}
+.ex-n{margin-top:18px!important;padding-top:14px;border-top:1px solid var(--line-soft);font-size:21px!important;color:var(--accent-text)}
+section.flood{background:var(--accent);color:var(--paper)}
+section.flood .wordmark,section.flood .pageno,section.flood .eyebrow,section.flood .label{color:color-mix(in srgb,var(--paper) 78%,var(--accent))}
+section.flood .statement{color:var(--paper);font-size:96px}
+section.flood .statement em{color:var(--paper);font-weight:300;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:14px}
+.markcap{line-height:2}.markdate{letter-spacing:.2em;color:var(--ink)}.markdemo{font-size:12px;color:var(--accent-text)}
+.team{align-items:start}.team .col{padding-top:28px}
+.team h3{margin:14px 0 4px}.team .role{font-size:19px!important;color:var(--muted);margin:0 0 14px!important}
+.sk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sk li{display:flex;flex-direction:column;gap:1px;padding:7px 0 7px 22px;border-bottom:1px solid var(--line-soft);position:relative}
+.sk li::before{content:"";position:absolute;left:0;top:16px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.sk b{font-weight:500;font-size:20px;color:var(--ink)}.sk span{font-size:16px;color:var(--muted)}
+.skn{font-family:var(--display);font-weight:300;font-size:13px!important;letter-spacing:.26em;text-transform:uppercase;color:var(--accent-text);margin-top:14px!important}
+.skx{font-size:16px!important;line-height:1.4!important;color:var(--accent-text);margin-top:12px!important;padding-top:10px;border-top:1px solid var(--line-soft)}
+.ctx{display:flex;flex-direction:column;border-left:2px solid var(--ink);margin-left:8px}
+.cx{display:grid;grid-template-columns:130px 190px 540px 1fr 150px;gap:24px;align-items:baseline;padding:13px 0 13px 30px;border-bottom:1px solid var(--line-soft);position:relative}
+.cx::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%%;background:var(--paper);border:2px solid var(--ink)}
+.cx.on::before{background:var(--accent);border-color:var(--ink)}
+.cx.risk::before{border-color:var(--alert)}
+.cx-w{font-family:var(--display);font-weight:300;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.cx-l{font-size:22px;color:var(--ink);font-weight:500}
+.cx code{font-family:var(--mono);font-size:18px;color:var(--ink);background:var(--wash);padding:3px 8px;justify-self:start}
+.cx.on code{background:var(--accent)}
+.cx-d{font-size:18px;color:var(--muted);line-height:1.4}
+.cx-g{font-family:var(--display);font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-text);text-align:right}
+.cx.risk .cx-g{color:var(--alert)}
+.msg{border-left:4px solid var(--accent);background:var(--wash);padding:18px 24px;display:flex;flex-direction:column;gap:6px}
+.msg-h{font-family:var(--display);font-weight:300;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.msg code{font-family:var(--mono);font-size:21px;color:var(--ink)}
+.chk{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.chk>div{padding:28px 36px 0 0}.chk>div+div{padding-left:36px;border-left:1px solid var(--line)}
+.chk .num{font-family:var(--mono);font-size:96px;line-height:.95;font-weight:300;font-stretch:85%%;color:var(--ink);margin:0 0 18px}
+.chk h3{font-size:24px;font-weight:500;margin-bottom:10px}
+.chk p:not(.num):not(.skx){font-size:19px;line-height:1.5;margin:0;color:var(--text)}
+table.ed td{font-size:22px;padding:17px 24px 17px 0}
+table.ed td.name{width:20%%}
+table.ed td:nth-child(2){color:var(--muted);width:30%%}
+table.ed td:last-child{color:var(--ink);font-weight:500}
+.field{width:1232px;height:212px;display:block;margin:0 auto 18px}
+.fieldcap{font-family:var(--display);font-weight:300;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 72%%,var(--accent));margin:0 0 36px}
+.ty{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;max-width:1500px;margin-top:56px;text-align:left;border-top:1px solid color-mix(in srgb,var(--ink) 25%%,var(--accent));padding-top:28px}
+.ty p:not(.label){font-size:22px;line-height:1.5;color:var(--ink);margin:10px 0 0}
+section.flood .ty .label{font-family:var(--display);font-weight:300;font-size:13px;letter-spacing:.28em;text-transform:uppercase}
+section.flood .statement{font-size:84px}
+.a2aw{display:grid;grid-template-columns:1060px 1fr;gap:64px;align-items:center}
+.a2a{width:100%%;height:auto;display:block}
+.a2a .zl{font:300 11px var(--display);letter-spacing:.24em;text-transform:uppercase;fill:var(--muted)}
+.a2a .ab rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.a2a .ab.hum rect{stroke-dasharray:5 4}
+.a2a .ab.on rect{fill:var(--accent);stroke:var(--ink)}
+.a2a .ab.db rect{fill:var(--wash);stroke:var(--line)}
+.a2a .t{font:500 20px var(--mono);fill:var(--ink)}
+.a2a .s{font:400 14px var(--mono);fill:var(--muted)}
+.a2a .ab.on .s{fill:var(--ink)}
+.a2a .gate rect{fill:var(--paper);stroke:var(--alert);stroke-width:1.4}
+.a2a .gate .t{fill:var(--alert);font-size:18px}
+.a2a .chan rect{fill:var(--wash);stroke:var(--accent-text);stroke-width:1.4}
+.a2a .cl{font:300 11px var(--display);letter-spacing:.2em;text-transform:uppercase;fill:var(--accent-text)}
+.a2a .m{font:400 15px var(--mono);fill:var(--ink)}
+.a2a .m.acc{font-weight:600}
+.a2a .ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.a2a .ln.dash{stroke-dasharray:5 4;stroke:var(--muted)}
+.a2a .ln.fl{stroke:var(--accent-text);stroke-width:2.6;stroke-dasharray:7 6;animation:lmrun 1s linear infinite}
+.a2a .ahp{fill:var(--ink)}
+.a2a .el{font:400 13px var(--mono);fill:var(--muted)}
+.a2a .stop rect{fill:var(--alert)}.a2a .stop text{font:300 11px var(--display);letter-spacing:.2em;fill:var(--paper)}
+.a2af .num.hero{font-size:150px;margin-bottom:10px}
+.a2af .label{font-size:17px}
+.a2af .fact{padding:16px 0}.a2af .fact .value{font-size:32px;margin-top:4px}
+.a2af>.label{margin-bottom:22px}
+@media (prefers-reduced-motion:reduce){.a2a .ln.fl{animation:none}}
+/* знак дня */
+.mark{width:300px;height:300px;display:block;margin:0 auto 28px}
+.mark.small{width:220px;height:220px}
+.markcap{font-family:var(--display);font-weight:300;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 40px}
+@media (prefers-reduced-motion:no-preference){.mark{animation:mk .6s ease-out both}@keyframes mk{from{opacity:0}to{opacity:1}}}
+/* схемы */
+#live{padding-bottom:60px}
+#live .lm-h{margin-bottom:24px}
+.lm{flex:1;min-height:0;display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:stretch}
+.lm svg{width:100%;height:100%;display:block}
+.lm .zone{fill:var(--wash)}
+.lm .zt{font:300 12px var(--display);letter-spacing:.24em;fill:var(--muted);text-transform:uppercase}
+.lm .edge{fill:none;stroke:var(--line);stroke-width:1.4}
+.lm .flow{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:8 8;animation:lmrun 1s linear infinite}
+@keyframes lmrun{to{stroke-dashoffset:-32}}
+.lm .nd rect.b{fill:var(--paper);stroke:var(--line);stroke-width:1.4;transition:stroke .25s}
+.lm .nd text{font:500 18px var(--mono);fill:var(--ink)}
+.lm .nd text.s{font:400 13.5px var(--mono);fill:var(--muted)}
+.lm .nd{transition:opacity .25s}
+.lm .nd.dim{opacity:.3}
+.lm .nd.on rect.b{stroke:var(--accent);stroke-width:3}
+.lm .nd.me rect.b{fill:var(--accent);stroke:var(--accent)}
+.lm .nd.me text{fill:var(--paper)}.lm .nd.me text.s{fill:var(--paper);opacity:.85}
+.lm-side{display:flex;flex-direction:column;gap:22px;border-left:1px solid var(--line);padding-left:36px}
+.lm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lm-chips button{all:unset;cursor:pointer;font:400 17px var(--mono);padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.lm-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent-text);color:var(--paper)}
+.lm-player{display:flex;align-items:center;gap:10px}
+.lm-b{all:unset;cursor:pointer;width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;font:300 24px var(--mono);color:var(--ink)}
+.lm-b.lm-play{background:var(--accent);border-color:var(--accent-text);color:var(--paper)}
+.lm-b:focus-visible,.lm-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lm-dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:8px}
+.lm-dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.lm-dots span.on{background:var(--accent)}
+.lm-clock{font:300 72px/1 var(--mono);font-stretch:85%;letter-spacing:-.03em;color:var(--ink)}
+.lm-where{font:300 13px var(--display);letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.lm-cap{font-size:23px;line-height:1.5;margin:0;min-height:7.2em;color:var(--text)}
+.lm-cap b{color:var(--ink);font-weight:500}
+.lm-hud{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:auto}
+.lm-hud>div{padding:18px 20px 0 0}.lm-hud>div+div{border-left:1px solid var(--line);padding-left:20px}
+.lm-big{font:300 64px/1 var(--mono);font-stretch:85%;color:var(--ink)}.lm-big.g{color:var(--accent-text)}
+.lm-lbl{font:400 15px/1.3 var(--mono);color:var(--muted);margin-top:8px}
+@media (prefers-reduced-motion:reduce){.lm .flow{animation:none;stroke-dasharray:none}}
+
+h1 em,h2 em{color:var(--ink);background:var(--accent);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.num.hero{color:var(--ink);background:var(--accent);padding:.04em .12em 0;align-self:flex-start;display:inline-block}
+.lm .nd.me text,.lm .nd.me text.s{fill:var(--ink)}
+.lm-chips button[aria-pressed="true"],.lm-b.lm-play{color:var(--ink)}
+.lm-big.g{color:var(--ink);background:var(--accent);display:inline-block;padding:0 .12em}
+.lm .flow{stroke:var(--accent-text)}
+.lm .nd.on rect.b{stroke:var(--accent-text)}
+.lm-dots span.on{background:var(--accent-text)}
+section.flood{background:var(--accent);color:var(--ink)}
+section.flood .wordmark,section.flood .pageno,section.flood .eyebrow,section.flood .label{color:color-mix(in srgb,var(--ink) 72%,var(--accent))}
+section.flood .statement{color:var(--ink)}
+section.flood .statement em{color:var(--ink);background:none;padding:0;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:14px}
+.rows.tight .row{padding-top:20px;padding-bottom:20px}
+.chk.c2{grid-template-columns:repeat(2,1fr);max-width:1300px}
+</style>
+</head><body>
+<section class="slide center"><p class="wordmark">Имя · проект</p><p class="pageno">дата · неделя</p>
+<canvas class="mark" width="600" height="600" data-day='{}' role="img" aria-label="Знак дня"></canvas>
+<p class="markcap"><span id="markcap">знак дня</span><br><span id="markdate" class="markdate"></span><br><span class="markdemo">год знаками · от хаоса к ясности · демо</span></p>
+<p class="eyebrow">Событие · формат</p>
+<h1>Одна фраза, с которой зритель <em>уходит</em>.</h1>
+<p class="lead">Кто вы · о чём эти пять минут</p>
+</section>
+<section class="slide"><p class="wordmark">Имя · проект</p><p class="pageno">02</p>
+<p class="eyebrow">01 · Точка А</p>
+<h2>Заголовок – это мысль, а не <em>тема</em>.</h2>
+<div class="main"><div class="stats">
+<div class="stat"><span class="idx">01</span><p class="num">12</p><p class="label">Одна цифра – одна подпись</p></div>
+<div class="stat"><span class="idx">02</span><p class="num">5</p><p class="label">Цифры – узким начертанием, без цвета</p></div>
+<div class="stat"><span class="idx">03</span><p class="num">1</p><p class="label">Акцент – только у слова в заголовке</p></div>
+</div></div>
+<p class="fine">Сноска внизу – источник цифр и дата, на которую они верны.</p>
+</section>
+<section class="slide"><p class="wordmark">Имя · проект</p><p class="pageno">03</p>
+<p class="eyebrow">02 · Как устроено</p>
+<h2>Четыре колонки – и у каждой <em>пример</em>.</h2>
+<div class="main"><div class="chk">
+<div><p class="num">24/24</p><h3>Проверка</h3><p>Что проверяется и почему это важно – две строки.</p><p class="skx">пример · что было бы без проверки</p></div>
+<div><p class="num">6</p><h3>Правило</h3><p>Из какой ошибки взялось правило.</p><p class="skx">пример · «сказала → стало правилом»</p></div>
+<div><p class="num">0</p><h3>Запрет</h3><p>Что система не делает никогда – и кто это держит.</p><p class="skx">пример · отправка наружу – только после «да»</p></div>
+<div><p class="num">15</p><h3>Ритм</h3><p>Что работает по расписанию без вас.</p><p class="skx">пример · утро 06:00 – сводка</p></div>
+</div></div>
+</section>
+<section class="slide"><p class="wordmark">Имя · проект</p><p class="pageno">04</p>
+<p class="eyebrow">03 · Чему научилось</p>
+<h2>Система учится на <em>правках</em>.</h2>
+<div class="main"><table class="ed"><tr><th>Что я сказала</th><th>Что было не так</th><th>Правило теперь</th></tr>
+<tr><td class="name">«Слишком длинно»</td><td>сообщения на полэкрана</td><td>Одна–две строки: суть, срок, что сделать</td></tr>
+<tr><td class="name">«Найди сам»</td><td>спрашивал то, что лежит в почте</td><td>Сначала ищет сам – потом вопрос</td></tr>
+<tr><td class="name">«На вы»</td><td>черновик на «ты»</td><td>По умолчанию «вы»</td></tr></table></div>
+</section>
+<section class="slide"><p class="wordmark">Имя · проект</p><p class="pageno">05</p>
+<p class="eyebrow">04 · План</p>
+<h2>Дальше – не больше, а <em>надёжнее</em>.</h2>
+<div class="main"><div class="rows">
+<div class="row r3"><span class="n">до 15.12</span><h3>Первый шаг</h3><p>Что именно и как поймём, что готово.</p></div>
+<div class="row r3"><span class="n">до 31.12</span><h3>Второй шаг</h3><p>Одна строка – одна проверяемая вещь.</p></div>
+<div class="row r3"><span class="n">Q1</span><h3>Дальше</h3><p>Крупно и честно: без обещаний без даты.</p></div>
+</div></div>
+<p class="fine">Чего не берём – тоже план.</p>
+</section>
+<section class="slide center flood"><p class="wordmark">Имя · проект</p><p class="pageno">06</p>
+<canvas class="field" width="1232" height="212" role="img" aria-label="Двадцать восемь знаков – последние четыре недели"></canvas>
+<p class="fieldcap">четыре недели · 28 знаков</p>
+<h2 class="statement">Спасибо за <em>поле</em>.</h2>
+<div class="ty">
+<div><p class="label">знания</p><p>Кому и за что – одной строкой.</p></div>
+<div><p class="label">мотивация</p><p>Кто подтолкнул и как.</p></div>
+<div><p class="label">поле</p><p>Где было безопасно принести сырое.</p></div>
+</div>
+</section>
+
+<script>
+function fit(){document.body.style.zoom=Math.min(1,document.documentElement.clientWidth/1920)}addEventListener('resize',fit);fit();
+const S=[...document.querySelectorAll('section')];let i=0;
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key))i=Math.min(S.length-1,i+1);else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))i=Math.max(0,i-1);else return;e.preventDefault();S[i].scrollIntoView({block:'start'})});
+</script>
+<script>
+/* Знак дня – эмблема дня.
+
+   ФОРМА – случайная, но рождается один раз: генератор засеян датой, поэтому знак дня
+   не меняется при каждом открытии, а у каждого из 365 дней года своя форма.
+   МАТЕРИАЛ – из данных дня: чем системнее день, тем знак легче, прозрачнее и масштабнее.
+
+   AnnEmblem.draw(canvas, { date: '2026-12-05', done, planned, meetings, overdue, focus }, opts)
+   AnnEmblem.form('2026-12-05')     → параметры формы {a, b, c, d}
+   AnnEmblem.system(day)            → системность дня 0…1
+   Полей дня нет – материал средний (0.5). */
+(function (root) {
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  // генератор, засеянный строкой даты: одна дата → одна последовательность
+  function seeded(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  // орбита и рамка по 1–99 перцентилю: редкие выбросы не сжимают знак в бледную пыль
+  function orbit(p, n) {
+    const xs = new Float32Array(n), ys = new Float32Array(n);
+    let x = 0.1, y = 0.1;
+    for (let i = -60; i < n; i++) {
+      const nx = Math.sin(p.a * y) + p.c * Math.cos(p.a * x), ny = Math.sin(p.b * x) + p.d * Math.cos(p.b * y);
+      x = nx; y = ny; if (i < 0) continue; xs[i] = x; ys[i] = y;
+    }
+    const step = Math.max(1, Math.floor(n / 4000)), sx = [], sy = [];
+    for (let i = 0; i < n; i += step) { sx.push(xs[i]); sy.push(ys[i]); }
+    sx.sort((u, v) => u - v); sy.sort((u, v) => u - v);
+    const q = (arr, f) => arr[Math.floor(f * (arr.length - 1))];
+    return { xs, ys, x0: q(sx, 0.01), x1: q(sx, 0.99), y0: q(sy, 0.01), y1: q(sy, 0.99) };
+  }
+
+  // фильтр красоты: знак не схлопнут в точки, не залит пятном, не вытянут в нитку
+  // и не рассыпан в пыль (почти периодическая орбита – вся масса в нескольких точках)
+  function score(p) {
+    const N = 12000, o = orbit(p, N), G = 64, cells = new Map();
+    const w = o.x1 - o.x0, h = o.y1 - o.y0;
+    if (!(w > 0.4 && h > 0.4) || w / h > 3 || h / w > 3) return 0;
+    for (let i = 0; i < N; i++) {
+      const u = (o.xs[i] - o.x0) / w, v = (o.ys[i] - o.y0) / h;
+      if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+      const k = Math.floor(u * (G - 1)) * G + Math.floor(v * (G - 1)); cells.set(k, (cells.get(k) || 0) + 1);
+    }
+    const cover = cells.size / (G * G), hits = [...cells.values()].sort((x, y) => y - x);
+    const top = hits.slice(0, Math.ceil(hits.length * 0.05)).reduce((x, y) => x + y, 0) / N;
+    return cover > 0.1 && cover < 0.6 && top < 0.45 ? 1 : 0;
+  }
+
+  // форма дня: случайная из широкого пространства, засеяна датой, проходит фильтр
+  function form(date) {
+    const r = seeded('ann-os:' + (date || 'none'));
+    for (let t = 0; t < 400; t++) {
+      const p = { a: -2.2 + 4.4 * r(), b: -2.2 + 4.4 * r(), c: -1.6 + 3.2 * r(), d: -1.6 + 3.2 * r() };
+      if (Math.abs(p.a) < 0.6 || Math.abs(p.b) < 0.6) continue;
+      if (score(p)) return p;
+    }
+    return { a: -1.4, b: 1.6, c: 1.0, d: 0.7 };
+  }
+
+  // системность дня 0…1: сделано к запланированному, без просрочек, без перегруза встречами, фокус
+  function system(day) {
+    const d = day || {};
+    if (d.planned == null && d.overdue == null && d.meetings == null && d.focus == null) return 0.5;
+    const progress = d.planned > 0 ? clamp((d.done || 0) / d.planned, 0, 1) : 0.5;
+    const calm = 1 - clamp((d.overdue || 0) / 4, 0, 1);
+    const air = 1 - clamp(((d.meetings || 0) - 3) / 5, 0, 1);
+    const focus = clamp((d.focus || 0) / 6, 0, 1);
+    return clamp(0.35 * progress + 0.3 * calm + 0.15 * air + 0.2 * focus, 0, 1);
+  }
+
+  // материал из системности: хаос – плотный и тесный, система – лёгкий, прозрачный, масштабный
+  function material(s) {
+    return { alpha: 0.18 - 0.13 * s, dot: 1.9 - 1.1 * s, fill: 0.52 + 0.4 * s, points: Math.round(280000 - 150000 * s) };
+  }
+
+  function draw(canvas, day, opts) {
+    const dd = day || {};
+    const o = Object.assign({ color: [97, 94, 80], ground: null, box: null }, opts || {});
+    const p = o.form || form(dd.date), s = o.system != null ? o.system : system(dd), m = Object.assign(material(s), o.material || {});
+    const g = canvas.getContext('2d'), [X, Y, W, H] = o.box || [0, 0, canvas.width, canvas.height];
+    if (o.ground) { g.fillStyle = o.ground; g.fillRect(X, Y, W, H); }
+    const ob = orbit(p, m.points), k = Math.min(W / (ob.x1 - ob.x0), H / (ob.y1 - ob.y0)) * m.fill;
+    const cx = (ob.x0 + ob.x1) / 2, cy = (ob.y0 + ob.y1) / 2, dot = m.dot * Math.max(1, W / 600);
+    g.fillStyle = `rgba(${o.color.join(',')},${m.alpha})`;
+    for (let i = 0; i < m.points; i++) g.fillRect(X + W / 2 + (ob.xs[i] - cx) * k, Y + H / 2 - (ob.ys[i] - cy) * k, dot, dot);
+    return { form: p, system: s, material: m };
+  }
+
+  root.DaySign = root.AnnEmblem = { form, system, material, draw, seeded };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* год знаками: фильм знака за последние 365 дней.
+   Каждый день – своя форма (засеяна датой), материал – системность: от хаоса (плотно, тесно)
+   к ясности (легко, прозрачно, масштабно). Системность здесь придумана для демо – помечено на слайде. */
+(()=>{
+const c=document.querySelector("canvas[data-day]");if(!c)return;
+const g=c.getContext("2d"),COL=[120,170,0],cap=document.getElementById("markcap"),capd=document.getElementById("markdate");
+const M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const _t=new Date(),START=Date.UTC(_t.getFullYear(),_t.getMonth(),_t.getDate())-364*864e5,N=365,days=[],rnd=AnnEmblem.seeded("demo-trend");let wob=0;
+for(let i=0;i<N;i++){const t=new Date(START+i*864e5),iso=t.toISOString().slice(0,10);wob=wob*.85+(rnd()-.5)*.12;
+  const base=.12+.8*Math.pow(i/(N-1),.8)-(i>150&&i<190?.18*Math.sin((i-150)/40*Math.PI):0);
+  const doy=Math.round((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5)+1;
+  days.push({iso,s:Math.max(.03,Math.min(.97,base+wob)),doy,label:t.getUTCDate()+" "+M[t.getUTCMonth()]+" "+t.getUTCFullYear()});}
+function show(i,wash){const d=days[i],m=AnnEmblem.material(d.s);
+  if(wash){g.fillStyle="rgba(240,238,233,.55)";g.fillRect(0,0,c.width,c.height);}else g.clearRect(0,0,c.width,c.height);
+  AnnEmblem.draw(c,{date:d.iso},{system:d.s,color:COL,material:{points:Math.round(m.points*.35),alpha:Math.min(.6,m.alpha*2.6+.05)}});
+  cap.textContent="знак дня — № "+d.doy;capd.textContent=d.label+" · системность "+Math.round(d.s*100)+" %";}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){show(N-1,false);return;}
+let i=0,hold=0;
+(function tick(){
+  if(i===0){g.fillStyle="rgb(240,238,233)";g.fillRect(0,0,c.width,c.height);}
+  show(i,true);
+  if(i<N-1){i++;setTimeout(()=>requestAnimationFrame(tick),i<20?140:70);}
+  else{setTimeout(()=>{i=0;requestAnimationFrame(tick)},4000);} // ясность держится 4 с – и год заново
+})();
+})();
+
+/* поле: 28 знаков – последние четыре недели, проявляются по одному */
+(()=>{const c=document.querySelector("canvas.field");if(!c)return;const S=88,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const _n=new Date(),d0=Date.UTC(_n.getFullYear(),_n.getMonth(),_n.getDate())-27*864e5,days=[...Array(28)].map((_,i)=>new Date(d0+i*864e5).toISOString().slice(0,10));
+const one=i=>AnnEmblem.draw(c,{date:days[i]},{box:[(i%14)*(c.width/14)+(c.width/14-S)/2,Math.floor(i/14)*(S+30)+4,S,S],color:[27,28,30],material:{points:16000,alpha:.16,dot:1,fill:.72}});
+if(still){days.forEach((_,i)=>one(i));return;}
+let started=false;const io=new IntersectionObserver(es=>{if(started||!es[0].isIntersecting)return;started=true;let i=0;(function t(){one(i);if(++i<28)setTimeout(t,110)})();});io.observe(c);})();
+</script>
+</body></html>
